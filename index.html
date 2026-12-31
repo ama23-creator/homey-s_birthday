@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffe5ef" />
+  <title>For Homey ♡</title>
+  <style>
+    :root{--pink:#f4a9c4;--rose:#c94f7c;--deep:#7d3453;--cream:#fff8fb;--blush:#ffe5ef}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--deep);font-family:Georgia,"Times New Roman",serif;background:linear-gradient(135deg,#fff8fb,#ffe5ef 55%,#fff1f6);overflow-x:hidden}
+    .floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+    .floating span{position:absolute;bottom:-50px;opacity:.45;animation:floatUp linear infinite;font-family:Arial}
+    @keyframes floatUp{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+    main{position:relative;z-index:1}
+    section{padding:78px 20px;text-align:center}
+    .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:40px 20px}
+    .eyebrow{letter-spacing:4px;text-transform:uppercase;font:12px Arial,sans-serif;color:#b65d80}
+    h1{font-size:clamp(48px,10vw,88px);line-height:1.02;margin:18px 0;color:#a83f6b;font-weight:normal}
+    h2{font-size:clamp(30px,6vw,48px);font-weight:normal;margin:0 0 18px}
+    p{font-size:18px;line-height:1.8;max-width:700px;margin:12px auto}
+    .arabic{font-family:Tahoma,Arial,sans-serif;direction:rtl}
+    .sub{font-size:clamp(18px,3vw,23px);color:#92506b}
+    .btn{border:0;border-radius:999px;background:linear-gradient(120deg,#d75c8b,#b84270);color:white;padding:15px 28px;font-size:16px;cursor:pointer;box-shadow:0 10px 25px #c94f7c33;margin:12px 7px;transition:.2s}
+    .btn:hover{transform:translateY(-3px)}
+    .outline{background:#fff9fc;color:#b84270;border:1px solid #efb3ca}
+    .tiny{font:12px Arial,sans-serif;color:#a56b82}
+    .divider{font-size:27px;color:#d77a9d;margin:25px}
+    .card{max-width:850px;margin:25px auto;background:#ffffffb8;border:1px solid #f6c9d9;border-radius:28px;padding:30px;box-shadow:0 15px 45px #a83f6b12}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;max-width:900px;margin:35px auto}
+    .photo{background:white;padding:10px 10px 18px;border-radius:18px;box-shadow:0 12px 30px #8e36521c;transform:rotate(-1deg)}
+    .photo:nth-child(even){transform:rotate(1.5deg)}
+    .photo img{width:100%;height:330px;object-fit:cover;border-radius:12px;display:block}
+    .photo figcaption{font-style:italic;padding-top:12px;color:#a34e70}
+    .letter{font-size:20px;line-height:2}
+    .reasons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:850px;margin:25px auto}
+    .reason{background:#fff9fc;border:1px solid #f3c0d3;border-radius:20px;padding:16px 20px;max-width:240px}
+    footer{padding:45px 20px;text-align:center;color:#a85b7b}
+    #surprise{display:none}
+    .heart{font-size:35px;animation:pulse 1.2s infinite}
+    @keyframes pulse{50%{transform:scale(1.2)}}
+    @media(max-width:520px){section{padding:60px 16px}.photo img{height:300px}.card{padding:22px}}
+  </style>
+</head>
+<body>
+<div class="floating" id="floating"></div>
+<main>
+  <section class="hero">
+    <div class="eyebrow">A little surprise made with love</div>
+    <div class="heart">♡</div>
+    <h1>Happy Birthday,<br>Homey</h1>
+    <p class="sub">To my favorite person, my safe place, and my always. ♡</p>
+    <p class="arabic">كل سنة وإنت حبيبي وأجمل حاجة في أيامي. ربنا يخليك ليا ويفضل قلبك دايمًا مبسوط.</p>
+    <button class="btn" onclick="openSurprise()">Open your surprise ♡</button>
+    <div class="tiny">Made just for you · 01.01.2000</div>
+  </section>
+
+  <div id="surprise">
+    <section>
+      <div class="eyebrow">Today is all about you</div>
+      <h2>To the love of my life</h2>
+      <p>May this new year bring you peace, success, laughter, and every beautiful thing your heart wishes for.</p>
+      <p class="arabic">يا رب سنتك الجديدة تكون مليانة فرحة وراحة ونجاح، وتحقق فيها كل اللي نفسك فيه. وأنا دايمًا بدعيلك ومن قلبي بتمنالك كل خير.</p>
+      <div class="divider">✧ ♡ ✧</div>
+    </section>
+
+    <section>
+      <div class="eyebrow">Our little memories</div>
+      <h2>My favorite moments ♡</h2>
+      <p class="arabic">من أحلى ذكرياتي هي اللحظات اللي بتجمعني بيك.</p>
+      <div class="gallery">
+        <figure class="photo">
+          <img src="assets/memory-1.jpg" alt="A special memory together with a bouquet of roses">
+          <figcaption>A moment I’ll keep close to my heart ♡</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="assets/memory-2.jpg" alt="A sweet selfie together">
+          <figcaption>Just you, me, and a thousand little feelings ♡</figcaption>
+        </figure>
+      </div>
+      <p class="tiny">More memories coming soon…</p>
+    </section>
+
+
+    <section id="our-song">
+      <div class="card">
+        <div class="eyebrow">Our song</div>
+        <h2>Press play, my love ♡</h2>
+        <p>Because this song will always remind me of you.</p>
+        <p class="arabic">الأغنية دي ليها مكان خاص عندي… اسمعها وافتكر إني بحبك.</p>
+        <a class="btn" href="https://vt.tiktok.com/YSJfLLcAoS/" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none">Listen to our song ♫</a>
+        <p class="tiny">Opens the song on TikTok · افتح الأغنية على تيك توك</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="card">
+        <div class="eyebrow">A letter for you</div>
+        <h2>My Homey,</h2>
+        <p class="letter">I hope you always know how loved you are. Thank you for being part of my days, for the little moments, the smiles, and all the memories we’re still going to make. I’m so proud of you, and I wish I could give you all the happiness in the world. No matter how many birthdays come, I’ll keep wishing for your smile and choosing you, again and again.</p>
+        <p class="letter arabic">أتمنى تفضل عارف إنت غالي عندي قد إيه. وجودك في حياتي نعمة، وكل لحظة حلوة بينا بتفضل في قلبي. بتمنالك سعادة على قد قلبك، ونجاح يفرحك، وأيام أحلى من كل اللي فات. كل سنة وإنت حبيبي، وربنا يجمعنا دايمًا على خير.</p>
+        <div class="divider">With all my love · بحبك ♡</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">A few reasons</div>
+      <h2>Why you’re so special</h2>
+      <div class="reasons">
+        <div class="reason">Your smile ♡<br><span class="tiny">ضحكتك اللي بتنور يومي</span></div>
+        <div class="reason">Your kind heart ♡<br><span class="tiny">قلبك الحلو</span></div>
+        <div class="reason">Being you ♡<br><span class="tiny">إنك إنت… وده كفاية</span></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="heart">🎂</div>
+      <h2>One last thing…</h2>
+      <p class="sub">In every version of tomorrow, I hope I get to be by your side.</p>
+      <p class="arabic">في كل بكرة، وكل سنة جاية، أتمنى أفضل جنبك ونفضل نخلق ذكريات أحلى سوا.</p>
+      <h2 style="color:#c94f7c">I love you, Homey. ♡</h2>
+      <p>Forever yours.</p>
+    </section>
+  </div>
+</main>
+<footer>Made with ♡, just for Homey</footer>
+
+<script>
+  function openSurprise(){
+    document.getElementById('surprise').style.display='block';
+    document.getElementById('surprise').scrollIntoView({behavior:'smooth'});
+  }
+  const box=document.getElementById('floating');
+  const symbols=['♡','♥','✧'];
+  for(let i=0;i<18;i++){
+    const s=document.createElement('span');
+    s.textContent=symbols[i%symbols.length];
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(9+Math.random()*12)+'s';
+    s.style.animationDelay=(-Math.random()*18)+'s';
+    s.style.fontSize=(15+Math.random()*23)+'px';
+    box.appendChild(s);
+  }
+</script>
+</body>
+</html>
